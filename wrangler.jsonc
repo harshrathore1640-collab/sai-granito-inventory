@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sai-granito-inventory",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2025-10-11",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "vars": {
+    "APP_ENV": "production",
+    "COMPANY_NAME": "Sai Granito Natural Stone Exports",
+    "ENABLE_DEMO_QUICK_LOGIN": "true"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sai-granito-db",
+      "database_id": "e602c990-a2a1-4ebe-b43a-2c02f953e212",
+      "migrations_dir": "drizzle/migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "MEDIA_KV",
+      "id": "670286ce147645dfb39f13245c922517"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "INVENTORY_SYNC_HUB",
+        "class_name": "InventorySyncHub"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["InventorySyncHub"]
+    }
+  ]
+}
